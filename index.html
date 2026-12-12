@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Além do Horizonte — Diário de uma Travessia</title>
+
+  <!-- Fontes gratuitas do Google Fonts com estética literária e náutica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!--
+    =========================================================================
+    COMENTÁRIO OCULTO PARA EDIÇÃO MANUAL:
+    Se quiser trocar o ícone da aba do navegador (favicon), adicione um arquivo
+    favicon.png na pasta assets/ e descomente a linha abaixo:
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    =========================================================================
+  -->
+</head>
+<body>
+
+  <!-- =================================================================== -->
+  <!-- 1. TELA INICIAL CINEMATOGRÁFICA — O INÍCIO DA VIAGEM                -->
+  <!-- =================================================================== -->
+  <section id="splash-screen" class="splash-screen active" aria-label="Tela inicial da viagem">
+    <!-- Céu estrelado gerado via JS para brilho atmosférico -->
+    <div id="starfield" class="starfield" aria-hidden="true"></div>
+
+    <!-- Lua e halo de luz no horizonte -->
+    <div class="moon-glow" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+
+    <!-- Botão flutuante de áudio na tela inicial -->
+    <button id="splash-audio-btn" class="audio-pill" type="button" aria-label="Ativar ou desativar som do oceano">
+      <span class="audio-icon">♪</span>
+      <span class="audio-label">Som: Desligado</span>
+    </button>
+
+    <!-- Bússola decorativa interativa -->
+    <div class="splash-compass" id="splash-compass" title="Bússola de Navegação" aria-hidden="true">
+      <svg viewBox="0 0 120 120" class="compass-svg">
+        <circle cx="60" cy="60" r="54" fill="rgba(7,17,30,0.65)" stroke="#d4af37" stroke-width="2" />
+        <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="1" stroke-dasharray="3 3" />
+        <text x="60" y="20" text-anchor="middle" fill="#f0d78c" font-size="10" font-family="Cinzel">N</text>
+        <text x="60" y="108" text-anchor="middle" fill="#a8bdd4" font-size="9" font-family="Cinzel">S</text>
+        <text x="103" y="63" text-anchor="middle" fill="#a8bdd4" font-size="9" font-family="Cinzel">L</text>
+        <text x="17" y="63" text-anchor="middle" fill="#a8bdd4" font-size="9" font-family="Cinzel">O</text>
+        <g id="splash-compass-needle" class="compass-needle">
+          <polygon points="60,24 66,60 60,54 54,60" fill="#d4af37" />
+          <polygon points="60,96 66,60 60,66 54,60" fill="#7c96b0" />
+          <circle cx="60" cy="60" r="4" fill="#f0d78c" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Conteúdo central da tela inicial -->
+    <div class="splash-content">
+      <p class="nautical-telemetry" id="splash-telemetry">
+        RIO DE JANEIRO • <span id="splash-distance">454 KM</span> DE DISTÂNCIA • ANTES DA PRIMEIRA MARÉ
+      </p>
+
+      <h1 class="main-title">ALÉM DO HORIZONTE</h1>
+
+      <div class="title-divider" aria-hidden="true">
+        <span></span><i>✦</i><span></span>
+      </div>
+
+      <blockquote class="hero-quote" id="hero-quote">
+        "Toda viagem começa com um destino. Algumas, porém, começam com alguém que faz o caminho valer a pena."
+      </blockquote>
+
+      <button id="btn-start" class="btn-primary-gold" type="button">
+        <span>INICIAR VIAGEM</span>
+      </button>
+
+      <p class="splash-hint" id="splash-resume-hint"></p>
+    </div>
+
+    <!-- Cenário Marítimo Animado (Navio à vela + Ondas) -->
+    <div class="ocean-stage" aria-hidden="true">
+      <!-- Navio navegando -->
+      <div class="sailing-ship">
+        <svg viewBox="0 0 220 180" class="ship-svg">
+          <!-- Reflexo sutil -->
+          <ellipse cx="110" cy="162" rx="68" ry="6" fill="rgba(93,169,233,0.18)" />
+          <!-- Mastros -->
+          <line x1="108" y1="22" x2="108" y2="140" stroke="#c8a96e" stroke-width="3" />
+          <line x1="68" y1="48" x2="68" y2="138" stroke="#c8a96e" stroke-width="2.5" />
+          <line x1="146" y1="54" x2="146" y2="138" stroke="#c8a96e" stroke-width="2.2" />
+          <!-- Bandeira no topo -->
+          <path d="M108,22 L128,27 L108,32 Z" fill="#d4af37" />
+          <!-- Velas principais -->
+          <path d="M111,34 Q146,56 140,104 Q124,99 111,104 Z" fill="rgba(244,234,213,0.92)" />
+          <path d="M71,54 Q102,72 99,112 Q84,108 71,112 Z" fill="rgba(244,234,213,0.85)" />
+          <path d="M149,60 Q176,78 172,114 Q160,110 149,114 Z" fill="rgba(244,234,213,0.78)" />
+          <path d="M64,66 Q38,94 42,126 Q56,122 64,124 Z" fill="rgba(244,234,213,0.72)" />
+          <!-- Casco do navio -->
+          <path d="M38,128 L182,128 L164,156 L58,156 Z" fill="#1b2d45" stroke="#d4af37" stroke-width="1.8" />
+          <path d="M174,128 L198,116 L180,136 Z" fill="#c8a96e" />
+          <!-- Luzes das vigias / lanterna -->
+          <circle cx="80" cy="141" r="2.6" fill="#f7d27a" />
+          <circle cx="100" cy="141" r="2.6" fill="#f7d27a" />
+          <circle cx="120" cy="141" r="2.6" fill="#f7d27a" />
+          <circle cx="140" cy="141" r="2.6" fill="#f7d27a" />
+          <circle cx="48" cy="123" r="3" fill="#ffdf8e" />
+        </svg>
+      </div>
+
+      <!-- Ondas em camadas -->
+      <svg class="wave wave-back" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,48 C240,95 480,5 720,48 C960,90 1200,10 1440,48 L1440,120 L0,120 Z" fill="#0d223b" />
+      </svg>
+      <svg class="wave wave-mid" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,62 C300,15 600,105 900,56 C1150,15 1300,85 1440,56 L1440,120 L0,120 Z" fill="#091a2e" />
+      </svg>
+      <svg class="wave wave-front" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,74 C220,115 480,35 740,74 C1000,112 1240,40 1440,74 L1440,120 L0,120 Z" fill="#06111f" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 2. APLICAÇÃO PRINCIPAL (MAPA, DIÁRIO DE BORDO E MINIGAME)           -->
+  <!-- =================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Cabeçalho Náutico Persistente -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <span class="brand-compass">✦</span>
+        <div>
+          <span class="brand-title">ALÉM DO HORIZONTE</span>
+          <span class="brand-distance" id="hud-distance">Travessia: 0 / 454 km</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button class="nav-tab active" data-view="map" type="button">
+          <span class="tab-icon">🗺️</span>
+          <span>Carta Náutica</span>
+        </button>
+        <button class="nav-tab" data-view="diary" type="button">
+          <span class="tab-icon">📖</span>
+          <span>Diário de Bordo</span>
+          <span class="badge-count" id="diary-badge">0/5</span>
+        </button>
+        <button class="nav-tab" data-view="minigame" type="button">
+          <span class="tab-icon">🍾</span>
+          <span>Garrafa Perdida</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="app-audio-btn" class="audio-pill small" type="button" aria-label="Ativar ou desativar som">
+          <span class="audio-icon">♪</span>
+          <span class="audio-label">Som</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- --------------------------------------------------------------- -->
+      <!-- VIEW A: MAPA INTERATIVO — RIO DE JANEIRO / BAÍA DE GUANABARA    -->
+      <!-- --------------------------------------------------------------- -->
+      <section id="view-map" class="view-section active" aria-label="Mapa Interativo do Rio de Janeiro">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">CARTA NÁUTICA DA TRAVESSIA • PARTIDA: RIO DE JANEIRO</p>
+            <h2>Rota dos 454 Quilômetros</h2>
+          </div>
+          <p class="section-instruction" id="map-instruction">
+            Clique nos pontos dourados da carta náutica para navegar, ler as mensagens e desbloquear o Diário de Bordo.
+          </p>
+        </div>
+
+        <div class="nautical-chart-frame">
+          <!--
+            MAPA ILUSTRADO EM SVG:
+            Representação artística e vintage da Baía de Guanabara, Cristo Redentor,
+            Pão de Açúcar, mar aberto e a rota simbólica de 454 km.
+          -->
+          <svg id="rio-map-svg" viewBox="0 0 900 540" class="nautical-map-svg" role="img" aria-label="Mapa náutico ilustrado do Rio de Janeiro">
+            <defs>
+              <radialGradient id="oceanGrad" cx="55%" cy="50%" r="70%">
+                <stop offset="0%" stop-color="#153559" />
+                <stop offset="65%" stop-color="#0d223a" />
+                <stop offset="100%" stop-color="#071322" />
+              </radialGradient>
+              <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dfd0b0" />
+                <stop offset="100%" stop-color="#bda77e" />
+              </linearGradient>
+              <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Fundo oceânico -->
+            <rect width="900" height="540" fill="url(#oceanGrad)" />
+
+            <!-- Grade de latitude/longitude -->
+            <g stroke="rgba(212,175,55,0.12)" stroke-width="1">
+              <line x1="0" y1="108" x2="900" y2="108" />
+              <line x1="0" y1="216" x2="900" y2="216" />
+              <line x1="0" y1="324" x2="900" y2="324" />
+              <line x1="0" y1="432" x2="900" y2="432" />
+              <line x1="180" y1="0" x2="180" y2="540" />
+              <line x1="360" y1="0" x2="360" y2="540" />
+              <line x1="540" y1="0" x2="540" y2="540" />
+              <line x1="720" y1="0" x2="720" y2="540" />
+            </g>
+
+            <!-- Linhas de rumo náutico (rhumb lines) -->
+            <g stroke="rgba(240,215,140,0.08)" stroke-width="1" stroke-dasharray="4 6">
+              <line x1="120" y1="420" x2="860" y2="90" />
+              <line x1="120" y1="420" x2="850" y2="450" />
+              <line x1="760" y1="115" x2="80" y2="140" />
+            </g>
+
+            <!-- Contorno Litorâneo Oeste / Rio de Janeiro & Baía de Guanabara -->
+            <path d="M0,0 L355,0 C330,45 305,78 275,112 C250,140 278,178 258,215 C235,245 202,240 198,278 C194,315 245,326 266,356 C284,382 260,418 228,434 C192,452 140,468 95,505 L0,540 Z"
+                  fill="url(#landGrad)" stroke="#d4af37" stroke-width="2" opacity="0.93" />
+
+            <!-- Margem Leste / Niterói (entrada da Baía de Guanabara) -->
+            <path d="M398,0 L560,0 C540,42 505,76 472,115 C445,146 410,164 416,204 C422,238 468,248 485,280 C442,292 405,274 378,248 C355,224 345,165 362,118 C375,80 390,42 398,0 Z"
+                  fill="url(#landGrad)" stroke="#d4af37" stroke-width="1.8" opacity="0.88" />
+
+            <!-- Pequenas ilhas da Baía de Guanabara -->
+            <ellipse cx="305" cy="165" rx="16" ry="9" fill="#cbb78f" stroke="#d4af37" stroke-width="1" />
+            <ellipse cx="332" cy="198" rx="9" ry="6" fill="#cbb78f" stroke="#d4af37" stroke-width="1" />
+
+            <!-- Ilustração: Cristo Redentor sobre o Corcovado -->
+            <g transform="translate(122, 232)" opacity="0.9">
+              <path d="M-38,54 Q0,10 38,54 Z" fill="#9a835b" stroke="#6d593a" stroke-width="1.2" />
+              <!-- Estátua -->
+              <rect x="-2.5" y="-4" width="5" height="22" fill="#4f3e26" rx="1" />
+              <rect x="-13" y="1" width="26" height="3.2" fill="#4f3e26" rx="1" />
+              <circle cx="0" cy="-7" r="2.6" fill="#4f3e26" />
+              <text x="0" y="68" text-anchor="middle" fill="#3a2c18" font-family="Cinzel" font-size="10" font-weight="700">CRISTO REDENTOR</text>
+            </g>
+
+            <!-- Ilustração: Pão de Açúcar -->
+            <g transform="translate(248, 336)" opacity="0.92">
+              <path d="M-34,36 Q-18,-18 2,36 Z" fill="#8b734b" stroke="#5b492c" stroke-width="1.2" />
+              <path d="M-4,36 Q12,6 28,36 Z" fill="#9e875e" stroke="#5b492c" stroke-width="1.2" />
+              <line x1="-8" y1="5" x2="14" y2="17" stroke="#5b492c" stroke-width="0.9" stroke-dasharray="2 2" />
+              <text x="-2" y="50" text-anchor="middle" fill="#3a2c18" font-family="Cinzel" font-size="9.5" font-weight="700">PÃO DE AÇÚCAR</text>
+            </g>
+
+            <!-- Rótulos cartográficos -->
+            <text x="315" y="128" text-anchor="middle" fill="rgba(240,215,140,0.75)" font-family="Cormorant Garamond" font-style="italic" font-size="15">
+              Baía de Guanabara
+            </text>
+            <text x="645" y="458" text-anchor="middle" fill="rgba(240,215,140,0.4)" font-family="Cinzel" letter-spacing="4" font-size="14">
+              OCEANO ATLÂNTICO
+            </text>
+            <text x="108" y="88" text-anchor="middle" fill="#4a3921" font-family="Cinzel" font-size="13" font-weight="700">
+              RIO DE JANEIRO
+            </text>
+
+            <!-- Rosa dos Ventos decorativa -->
+            <g transform="translate(795, 100)" opacity="0.8">
+              <circle cx="0" cy="0" r="42" fill="rgba(7,17,30,0.45)" stroke="#d4af37" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="34" fill="none" stroke="rgba(212,175,55,0.4)" stroke-width="0.8" />
+              <polygon points="0,-32 6,-6 0,-11 -6,-6" fill="#d4af37" />
+              <polygon points="0,32 6,6 0,11 -6,6" fill="#89a4be" />
+              <polygon points="32,0 6,6 11,0 6,-6" fill="#d4af37" />
+              <polygon points="-32,0 -6,6 -11,0 -6,-6" fill="#89a4be" />
+              <text x="0" y="-36" text-anchor="middle" fill="#f0d78c" font-family="Cinzel" font-size="10">N</text>
+            </g>
+
+            <!--
+              ROTA MARÍTIMA (Curva Bezier percorrida pelo navio):
+              Porto (238, 285) -> Pão de Açúcar (322, 355) -> Mar Aberto/Horizonte (548, 285) -> Destino Final (765, 228)
+            -->
+            <path id="nautical-route-bg"
+                  d="M 238 285 C 268 338, 295 362, 322 355 C 405 335, 468 320, 548 285 C 635 248, 695 245, 765 228"
+                  fill="none" stroke="rgba(240,215,140,0.28)" stroke-width="3" stroke-dasharray="7 7" />
+
+            <!-- Rota já percorrida (iluminada em dourado) -->
+            <path id="nautical-route-progress"
+                  d="M 238 285 C 268 338, 295 362, 322 355 C 405 335, 468 320, 548 285 C 635 248, 695 245, 765 228"
+                  fill="none" stroke="#f0d78c" stroke-width="3.2" stroke-linecap="round"
+                  stroke-dasharray="1000" stroke-dashoffset="1000" filter="url(#glowGold)" />
+
+            <!-- Camada dos pontos interativos (preenchida dinamicamente via js/map.js) -->
+            <g id="map-waypoints-layer"></g>
+
+            <!-- Ponto bônus do Minigame no oceano -->
+            <g id="map-minigame-pin" class="map-waypoint bottle-pin" transform="translate(465, 405)" tabindex="0" role="button" aria-label="Abrir minigame A Garrafa Perdida">
+              <circle r="19" fill="rgba(13,34,58,0.85)" stroke="#5da9e9" stroke-width="2" />
+              <circle r="24" fill="none" stroke="rgba(93,169,233,0.4)" stroke-width="1.5" class="pulse-ring" />
+              <text x="0" y="5" text-anchor="middle" font-size="16">🍾</text>
+              <text x="0" y="34" text-anchor="middle" fill="#b7dcff" font-family="Cinzel" font-size="10.5" font-weight="600">
+                A GARRAFA PERDIDA
+              </text>
+            </g>
+
+            <!-- Embarcação animada que percorre a rota -->
+            <g id="map-ship" transform="translate(238, 285)" aria-hidden="true">
+              <circle r="14" fill="rgba(240,215,140,0.18)" />
+              <path d="M-12,4 L12,4 L8,10 L-8,10 Z" fill="#1a2c44" stroke="#f0d78c" stroke-width="1.4" />
+              <line x1="0" y1="-14" x2="0" y2="4" stroke="#f0d78c" stroke-width="1.6" />
+              <path d="M1,-13 Q11,-6 8,2 L1,2 Z" fill="#f4ead5" />
+              <path d="M-1,-10 Q-9,-4 -7,2 L-1,2 Z" fill="#e6d6b5" />
+            </g>
+
+            <!-- Borda ornamental interna da carta náutica -->
+            <rect x="10" y="10" width="880" height="520" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.5" />
+            <rect x="15" y="15" width="870" height="510" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="1" />
+          </svg>
+        </div>
+
+        <!-- Barra de resumo inferior do mapa -->
+        <div class="map-footer-bar">
+          <div class="route-steps-pills" id="map-steps-pills"></div>
+          <button id="btn-open-conclusion" class="btn-secondary-gold hidden" type="button">
+            ✨ Ver Mensagem Final
+          </button>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------------- -->
+      <!-- VIEW B: DIÁRIO DE BORDO — REGISTROS DA VIAGEM                   -->
+      <!-- --------------------------------------------------------------- -->
+      <section id="view-diary" class="view-section" aria-label="Diário de Bordo">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">CADERNO DO CAPITÃO • REGISTROS AUTÊNTICOS</p>
+            <h2>Diário de Bordo</h2>
+          </div>
+          <p class="section-instruction">
+            Cada etapa desbloqueada no mapa revela um novo capítulo desta travessia de 454 km.
+          </p>
+        </div>
+
+        <div class="diary-wrapper">
+          <!-- Índice lateral de capítulos -->
+          <aside class="diary-chapters" id="diary-chapters-list" aria-label="Capítulos do diário"></aside>
+
+          <!-- Página de pergaminho antigo -->
+          <article class="diary-book-page" id="diary-page-container">
+            <div class="page-parchment" id="diary-page-card">
+              <div class="page-meta">
+                <span id="diary-entry-code">REGISTRO 001</span>
+                <span id="diary-entry-coords">22°54'S • 43°10'O</span>
+              </div>
+
+              <h3 class="diary-title" id="diary-entry-title">Partida</h3>
+              <p class="diary-subtitle" id="diary-entry-subtitle">O cais onde tudo começou</p>
+
+              <div class="diary-divider">✦</div>
+
+              <div class="diary-body" id="diary-entry-body"></div>
+
+              <div class="diary-footer">
+                <span class="diary-signature" id="diary-signature">Com carinho, do seu navegador</span>
+                <div class="wax-seal-mini" title="Selo Oficial da Embarcação">⚓</div>
+              </div>
+            </div>
+
+            <div class="diary-controls">
+              <button id="btn-diary-prev" class="btn-outline-gold" type="button">← Capítulo Anterior</button>
+              <button id="btn-diary-next" class="btn-outline-gold" type="button">Próximo Capítulo →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------------- -->
+      <!-- VIEW C: MINIGAME — A GARRAFA PERDIDA                            -->
+      <!-- --------------------------------------------------------------- -->
+      <section id="view-minigame" class="view-section" aria-label="Minigame A Garrafa Perdida">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">DESAFIO EM MAR ABERTO</p>
+            <h2>A Garrafa Perdida</h2>
+          </div>
+          <p class="section-instruction">
+            Guie o pequeno veleiro, desvie dos recifes, recolha os 3 fragmentos brilhantes e alcance a garrafa à deriva.
+          </p>
+        </div>
+
+        <div class="minigame-layout">
+          <div class="game-hud">
+            <div class="hud-stat">
+              <span class="hud-label">Fragmentos:</span>
+              <strong id="game-fragments">0 / 3</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Status:</span>
+              <strong id="game-status">Pronto para zarpar</strong>
+            </div>
+            <button id="btn-game-restart" class="btn-outline-gold small" type="button">Reiniciar Mar</button>
+          </div>
+
+          <div class="canvas-container">
+            <canvas id="bottle-game-canvas" width="640" height="400"></canvas>
+
+            <!-- Overlay inicial / vitória dentro do canvas -->
+            <div id="game-overlay" class="game-overlay">
+              <div class="game-overlay-card">
+                <div class="overlay-icon">🍾</div>
+                <h3 id="game-overlay-title">Em Busca da Garrafa</h3>
+                <p id="game-overlay-text">
+                  Em meio às ondas da noite, uma garrafa carrega uma carta secreta. Use as setas do teclado, W/A/S/D ou arraste o dedo sobre o mar para navegar.
+                </p>
+                <button id="btn-game-start" class="btn-primary-gold" type="button">
+                  <span>ZARPAR AGORA</span>
+                </button>
+                <button id="btn-game-read-letter" class="btn-secondary-gold hidden" type="button">
+                  ✉️ Abrir Carta da Garrafa
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles táteis para celular (essencial ao abrir pelo QR Code) -->
+          <div class="touch-dpad" aria-label="Controles de navegação do barco">
+            <button class="dpad-btn up" data-dir="up" type="button" aria-label="Navegar para cima">▲</button>
+            <div class="dpad-middle">
+              <button class="dpad-btn left" data-dir="left" type="button" aria-label="Navegar para esquerda">◀</button>
+              <span class="dpad-helm" aria-hidden="true">☸</span>
+              <button class="dpad-btn right" data-dir="right" type="button" aria-label="Navegar para direita">▶</button>
+            </div>
+            <button class="dpad-btn down" data-dir="down" type="button" aria-label="Navegar para baixo">▼</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Projeto Além do Horizonte • Rio de Janeiro</span>
+      <button id="btn-reset-progress" class="link-subtle" type="button">Reiniciar travessia</button>
+    </footer>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 3. MODAL DE CARTA / PERGAMINHO (ETAPAS DO MAPA E GARRAFA)           -->
+  <!-- =================================================================== -->
+  <div id="story-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="parchment-modal">
+      <button id="modal-close-x" class="modal-close" type="button" aria-label="Fechar carta">✕</button>
+
+      <div class="modal-wax-seal" aria-hidden="true">⚓</div>
+
+      <p class="modal-eyebrow" id="modal-eyebrow">ETAPA DA VIAGEM</p>
+      <h3 class="modal-title" id="modal-title">Título da Etapa</h3>
+      <p class="modal-distance" id="modal-distance">0 km percorridos</p>
+
+      <div class="modal-divider">✦</div>
+
+      <div class="modal-body" id="modal-body"></div>
+
+      <div class="modal-actions">
+        <button id="modal-btn-diary" class="btn-outline-dark" type="button">Ler no Diário de Bordo</button>
+        <button id="modal-btn-primary" class="btn-primary-dark" type="button">Continuar Viagem</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 4. TELA DE CONCLUSÃO ESPECIAL — CONEXÃO COM A GARRAFA FÍSICA        -->
+  <!-- =================================================================== -->
+  <section id="conclusion-screen" class="conclusion-screen hidden" aria-label="Conclusão da Viagem">
+    <div class="conclusion-stars" aria-hidden="true"></div>
+
+    <div class="conclusion-card">
+      <!-- Ilustração SVG: Garrafa de vidro com o pequeno navio dentro -->
+      <div class="bottle-ship-illustration" aria-hidden="true">
+        <svg viewBox="0 0 220 150" class="bottle-svg">
+          <!-- Brilho mágico -->
+          <ellipse cx="110" cy="82" rx="88" ry="48" fill="rgba(93,169,233,0.12)" />
+          <!-- Rolha de cortiça -->
+          <rect x="172" y="65" width="16" height="24" rx="3" fill="#b78852" stroke="#7d562c" stroke-width="1.5" />
+          <!-- Gargalo -->
+          <path d="M150,62 L175,62 L175,92 L150,92" fill="rgba(183,220,255,0.16)" stroke="#a8d5ff" stroke-width="2" />
+          <!-- Corpo da garrafa deitada -->
+          <rect x="26" y="42" width="128" height="70" rx="26" fill="rgba(183,220,255,0.12)" stroke="#b7dcff" stroke-width="2.4" />
+          <!-- Reflexo do vidro -->
+          <path d="M44,50 L132,50" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Mar dentro da garrafa -->
+          <path d="M31,88 Q62,82 90,88 T149,88 L149,95 C149,106 138,109 128,109 L52,109 C38,109 31,102 31,95 Z" fill="rgba(25,84,138,0.65)" />
+          <!-- Pequeno navio dentro da garrafa -->
+          <g transform="translate(88, 76)">
+            <path d="M-24,10 L24,10 L17,19 L-17,19 Z" fill="#4f3319" stroke="#d4af37" stroke-width="1" />
+            <line x1="-2" y1="-16" x2="-2" y2="10" stroke="#e2c48c" stroke-width="1.6" />
+            <line x1="10" y1="-10" x2="10" y2="10" stroke="#e2c48c" stroke-width="1.3" />
+            <path d="M-1,-14 Q11,-7 8,6 L-1,6 Z" fill="#f4ead5" />
+            <path d="M11,-8 Q19,-2 17,6 L11,6 Z" fill="#e6d6b5" />
+            <path d="M-4,-11 Q-16,-4 -14,6 L-4,6 Z" fill="#ebdcb9" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="eyebrow">DESTINO ALCANÇADO • 454 KM PERCORRIDOS</p>
+      <h2 id="conclusion-title">O Porto do Nosso Encontro</h2>
+
+      <blockquote class="conclusion-highlight" id="conclusion-highlight">
+        "Você encontrou o destino desta viagem. Mas existe uma parte dela que não poderia ser entregue por uma tela."
+      </blockquote>
+
+      <div class="conclusion-message" id="conclusion-message"></div>
+
+      <div class="conclusion-actions">
+        <button id="btn-conclusion-diary" class="btn-outline-gold" type="button">Relêr o Diário de Bordo</button>
+        <button id="btn-conclusion-back" class="btn-primary-gold" type="button">
+          <span>VOLTAR À CARTA NÁUTICA</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts modulares em ordem de dependência -->
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/minigame.js"></script>
+  <script src="js/diary.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
